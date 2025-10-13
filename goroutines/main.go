@@ -6,30 +6,22 @@ import (
 	"time"
 )
 
-var wg sync.WaitGroup
-
 func main() {
-	wg.Add(3)
-	go callDatabase(&wg)
-	go callAPI(&wg)
-	go processInternal(&wg)
-	wg.Wait()
+	i := 0
+	var m sync.Mutex
+	for x := 0; x < 1000; x++ {
+		go func() {
+			m.Lock()
+			i++
+			m.Unlock()
+		}()
+		//go changeNumber(&i, x)
+	}
+	time.Sleep(time.Second * 5)
+	fmt.Println(i)
 }
 
-func callDatabase(wg *sync.WaitGroup) {
-	time.Sleep(1 * time.Second)
-	fmt.Println("finalizado database")
-	wg.Done()
-}
-
-func callAPI(wg *sync.WaitGroup) {
-	time.Sleep(2 * time.Second)
-	fmt.Println("finalizado api")
-	wg.Done()
-}
-
-func processInternal(wg *sync.WaitGroup) {
-	time.Sleep(1 * time.Second)
-	fmt.Println("finalizado processInternal")
-	wg.Done()
-}
+/*
+func changeNumber(i *int, newNumber int) {
+	*i = newNumber
+}*/
