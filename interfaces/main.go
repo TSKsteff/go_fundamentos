@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"math"
 )
@@ -35,15 +34,19 @@ func ExibirAreaCirculo(circulo circulo) {
 
 }
 func main() {
-	fmt.Println("Inicializando")
+	var lista []interface{}
+	lista = append(lista, true)
+	lista = append(lista, false)
+	lista = append(lista, 5)
+	lista = append(lista, "true")
 
-	p := ProblemaDeNetwork{
-		rede:     true,
-		hardware: false,
+	for _, valor := range lista {
+		if v, ok := valor.(string); ok {
+			fmt.Println(v + " string")
+		} else {
+			fmt.Println(valor)
+		}
 	}
-	ExibirError(errors.New("teste"))
-	ExibirError(p)
-
 }
 
 type ProblemaDeNetwork struct {
