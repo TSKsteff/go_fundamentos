@@ -5,10 +5,6 @@ import (
 	"math"
 )
 
-type geometria interface {
-	area() float64
-}
-
 type retangulo struct {
 	largura, altura float64
 }
