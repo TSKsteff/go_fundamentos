@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"math"
 )
@@ -36,14 +37,31 @@ func ExibirAreaCirculo(circulo circulo) {
 func main() {
 	fmt.Println("Inicializando")
 
-	retangulo := retangulo{
-		largura: 1,
-		altura:  2,
+	p := ProblemaDeNetwork{
+		rede:     true,
+		hardware: false,
 	}
-	circulo := circulo{
-		radius: 3,
-	}
+	ExibirError(errors.New("teste"))
+	ExibirError(p)
 
-	ExibirAreaCirculo(circulo)
-	ExibirAreaRetangulo(retangulo)
+}
+
+type ProblemaDeNetwork struct {
+	rede     bool
+	hardware bool
+}
+
+func (p ProblemaDeNetwork) Error() string {
+	if p.rede {
+		return "Problema de rede"
+	} else if p.hardware {
+		return "Problema de hardware"
+
+	} else {
+		return "outro probelma"
+	}
+}
+
+func ExibirError(err error) {
+	fmt.Println(err.Error())
 }
