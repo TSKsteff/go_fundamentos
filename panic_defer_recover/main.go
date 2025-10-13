@@ -5,21 +5,20 @@ import (
 	"os"
 )
 
-func ShowText() {
-	fmt.Println("finalizando de manipular o arquivo")
+func ReadFile() {
+	defer func() {
+		if r := recover(); r != nil {
+			fmt.Println("Recuperado")
+		}
+	}()
+	_, err := os.Open("./your_archive.txt")
+	if err != nil {
+		panic("FileNoExist")
+	}
 }
 
 func main() {
-	file, err := os.Create("./your_archive.txt")
-	defer file.Close()
-	defer ShowText()
 
-	if err != nil {
-		panic(err)
-	}
-
-	_, err = file.Write([]byte("teste"))
-	if err != nil {
-		panic(err)
-	}
+	ReadFile()
+	fmt.Println("Fim")
 }
