@@ -2,17 +2,34 @@ package main
 
 import (
 	"fmt"
-	"strconv"
+	"sync"
 	"time"
 )
 
+var wg sync.WaitGroup
+
 func main() {
-	for i := 0; i < 10; i++ {
-		go showMessage(strconv.Itoa(i))
-	}
-	time.Sleep(time.Duration(time.Hour.Seconds() * float64(5)))
+	wg.Add(3)
+	go callDatabase(&wg)
+	go callAPI(&wg)
+	go processInternal(&wg)
+	wg.Wait()
 }
 
-func showMessage(message string) {
-	fmt.Println(message)
+func callDatabase(wg *sync.WaitGroup) {
+	time.Sleep(1 * time.Second)
+	fmt.Println("finalizado database")
+	wg.Done()
+}
+
+func callAPI(wg *sync.WaitGroup) {
+	time.Sleep(2 * time.Second)
+	fmt.Println("finalizado api")
+	wg.Done()
+}
+
+func processInternal(wg *sync.WaitGroup) {
+	time.Sleep(1 * time.Second)
+	fmt.Println("finalizado processInternal")
+	wg.Done()
 }
