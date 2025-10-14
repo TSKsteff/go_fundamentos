@@ -1,27 +1,21 @@
 package main
 
-import (
-	"fmt"
-	"sync"
-	"time"
-)
+import "fmt"
 
 func main() {
-	i := 0
-	var m sync.Mutex
-	for x := 0; x < 1000; x++ {
-		go func() {
-			m.Lock()
-			i++
-			m.Unlock()
-		}()
-		//go changeNumber(&i, x)
+
+	channel := make(chan int)
+	go setList(channel)
+
+	for v := range channel {
+		fmt.Println(v)
 	}
-	time.Sleep(time.Second * 5)
-	fmt.Println(i)
+
 }
 
-/*
-func changeNumber(i *int, newNumber int) {
-	*i = newNumber
-}*/
+func setList(channel chan int) {
+	for i := 0; i < 100; i++ {
+		channel <- i
+	}
+	close(channel)
+}
